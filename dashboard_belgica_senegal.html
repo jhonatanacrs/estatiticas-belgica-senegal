@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bélgica x Senegal · Copa do Mundo 2026</title>
+<style>
+  :root{
+    --bg:#0b1410; --panel:#0f1c16; --panel2:#0c1712; --line:#1e3428;
+    --green:#00e28a; --green-dim:#0a3d2a; --gold:#f2c94c; --red:#ff5c5c;
+    --text:#e9f5ee; --muted:#7fa392; --muted2:#5a7d6c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:radial-gradient(circle at 20% 0%, #10241a 0%, var(--bg) 55%);
+    color:var(--text); font-family:'Segoe UI',Roboto,Arial,sans-serif; padding:24px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;}
+  .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+  .comp{font-size:13px;letter-spacing:.12em;color:var(--green);text-transform:uppercase;font-weight:700;}
+  .comp span{color:var(--muted);text-transform:none;letter-spacing:normal;font-weight:400;}
+  .status-badge{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.05em;}
+  .st-ns{background:#2a2f1e;color:var(--gold);}
+  .st-live{background:#3a0f0f;color:var(--red);animation:pulse 1.6s infinite;}
+  .st-ft{background:var(--green-dim);color:var(--green);}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+
+  .scoreboard{
+    background:linear-gradient(180deg,var(--panel) 0%, var(--panel2) 100%);
+    border:1px solid var(--line); border-radius:16px; padding:26px 30px; margin-bottom:18px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .team{display:flex;flex-direction:column;align-items:center;gap:8px;width:180px;}
+  .team img{width:56px;height:56px;object-fit:contain;}
+  .team-name{font-size:16px;font-weight:700;}
+  .team-form{font-size:11px;color:var(--muted);letter-spacing:.08em;}
+  .score{font-size:44px;font-weight:800;display:flex;align-items:center;gap:14px;}
+  .score .sep{color:var(--muted2);font-size:26px;font-weight:400;}
+  .center-meta{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .clock{font-size:12px;color:var(--muted);}
+  .venue-line{font-size:12px;color:var(--muted2);text-align:center;margin-top:14px;}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  @media(max-width:760px){.grid{grid-template-columns:1fr;}}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px;
+  }
+  .card h3{margin:0 0 14px 0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;}
+  .bar-row{margin-bottom:10px;}
+  .bar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;color:var(--muted);}
+  .bar-track{height:8px;background:#132420;border-radius:6px;overflow:hidden;display:flex;}
+  .bar-fill-home{background:var(--green);height:100%;}
+  .bar-fill-away{background:var(--gold);height:100%;}
+  .prob-row{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-bottom:8px;}
+  .prob-seg{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+  .stat-row{display:grid;grid-template-columns:60px 1fr 60px;align-items:center;gap:10px;margin-bottom:10px;font-size:13px;}
+  .stat-row .lbl{text-align:center;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;}
+  .stat-track{position:relative;height:6px;background:#132420;border-radius:4px;}
+  .stat-fill-h{position:absolute;right:50%;height:100%;background:var(--green);border-radius:4px 0 0 4px;}
+  .stat-fill-a{position:absolute;left:50%;height:100%;background:var(--gold);border-radius:0 4px 4px 0;}
+  .num-h{text-align:right;font-weight:700;}
+  .num-a{text-align:left;font-weight:700;}
+
+  .timeline{list-style:none;margin:0;padding:0;max-height:340px;overflow-y:auto;}
+  .timeline li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px;align-items:center;}
+  .timeline li:last-child{border-bottom:none;}
+  .ev-min{width:38px;color:var(--green);font-weight:700;font-size:12px;}
+  .ev-icon{width:20px;text-align:center;}
+  .ev-detail{color:var(--muted);font-size:11px;}
+  .empty-note{color:var(--muted2);font-size:13px;font-style:italic;padding:8px 0;}
+
+  .advice-box{background:var(--green-dim);border:1px solid #145c3d;border-radius:10px;padding:12px 16px;font-size:13px;color:var(--green);margin-bottom:14px;}
+
+  .lineups{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .lineups ul{list-style:none;margin:0;padding:0;}
+  .lineups li{font-size:12.5px;padding:3px 0;color:var(--text);}
+  .lineups .num{color:var(--muted2);display:inline-block;width:22px;}
+
+  .footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;color:var(--muted2);font-size:12px;}
+  .btn{background:var(--green);color:#062015;border:none;padding:8px 16px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;}
+  .btn:hover{opacity:.9;}
+  .btn.secondary{background:transparent;border:1px solid var(--line);color:var(--muted);}
+  .foot-controls{display:flex;gap:10px;align-items:center;}
+  .fifa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 20px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="comp">Copa do Mundo 2026 <span id="roundLabel">· Oitavas de Final (16 avos)</span></div>
+    <div id="statusBadge" class="status-badge st-ns">CARREGANDO...</div>
+  </div>
+
+  <div class="scoreboard">
+    <div class="team">
+      <img id="homeLogo" src="" alt="">
+      <div class="team-name" id="homeName">Bélgica</div>
+      <div class="team-form" id="homeForm">—</div>
+    </div>
+    <div class="center-meta">
+      <div class="score">
+        <span id="homeGoals">-</span><span class="sep">:</span><span id="awayGoals">-</span>
+      </div>
+      <div class="clock" id="clockLine">carregando dados...</div>
+    </div>
+    <div class="team">
+      <img id="awayLogo" src="" alt="">
+      <div class="team-name" id="awayName">Senegal</div>
+      <div class="team-form" id="awayForm">—</div>
+    </div>
+  </div>
+  <div class="venue-line" id="venueLine"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Linha do Tempo de Eventos (FIFA)</h3>
+      <ul class="timeline" id="timelineList"><li class="empty-note">Jogo ainda não começou — eventos aparecerão aqui ao vivo.</li></ul>
+    </div>
+    <div class="card">
+      <h3>Informações da Partida</h3>
+      <div id="matchInfoBox"><div class="empty-note">Carregando...</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h3>Estatísticas Avançadas (FIFA · tracking)</h3>
+    <div id="fifaStatsBox"><div class="empty-note">Posse, xG, distância percorrida e velocidade aparecem aqui assim que a FIFA publica dados de tracking da partida.</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h3>Escalações</h3>
+    <div class="lineups" id="lineupsBox"><div class="empty-note">Escalações costumam ser divulgadas perto do horário do jogo.</div></div>
+  </div>
+
+  <div class="footer">
+    <div>Fontes: API-Football + FIFA (api.fifa.com / fdh-api.fifa.com) · Atualizado em <span id="lastUpdated">—</span></div>
+    <div class="foot-controls">
+      <label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="autoRefreshChk" checked> auto-atualizar (60s)</label>
+      <button class="btn secondary" id="refreshBtn">Atualizar agora</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   ARQUITETURA (mesma lógica do experimento original, 2 "agentes"
+   rodando aqui no mesmo arquivo por simplicidade):
+
+   AGENTE 1 — collectAndNormalize()
+     Busca os dados brutos na API-Football (fixture + predictions)
+     e normaliza tudo em um único objeto de contexto (matchContext).
+
+   AGENTE 2 — renderDashboard(matchContext)
+     Recebe só o contexto já estruturado e cuida 100% da camada
+     visual (placar, barras, timeline, estatísticas, escalações).
+
+   O "matchContext" faz aqui o papel que o MCP fazia no projeto
+   original: é o contrato de dados único compartilhado entre as
+   duas responsabilidades.
+   ============================================================ */
+
+// --- Fonte única: API oficial da FIFA (sem chave) ---
+// IDs descobertos manualmente inspecionando a página oficial do jogo em fifa.com.
+// O ID "fdh" (stats de tracking) é interno e pode mudar de partida pra partida;
+// se parar de bater com o jogo, precisa ser redescoberto via
+// performance.getEntriesByType('resource') na página oficial do jogo em fifa.com.
+const FIFA_MATCH_ID = "400021525";   // usado em api.fifa.com (live, timeline, calendar)
+const FIFA_FDH_MATCH_ID = "151686";  // usado em fdh-api.fifa.com (stats avançadas/tracking)
+const FIFA_BASE = "https://api.fifa.com/api/v3";
+const FDH_BASE = "https://fdh-api.fifa.com/v1";
+
+async function fifaGet(url){
+  const res = await fetch(url);
+  if(!res.ok) throw new Error(`Erro FIFA ${res.status} em ${url}`);
+  return res.json();
+}
+
+// A FIFA não documenta publicamente os códigos MatchStatus/Period, então derivamos
+// o status legível a partir da descrição dos próprios eventos de timeline
+// (muito mais confiável do que adivinhar os números).
+function deriveStatusFromTimeline(events){
+  const all = events || [];
+  const clockEvents = all.filter(e => /Horário de/.test(e.TypeLocalized?.[0]?.Description || ""));
+  // minuto mais recente disponível em qualquer evento (não só nos de início/fim de tempo)
+  const withMinute = all.filter(e => e.MatchMinute);
+  const latestMinute = withMinute.length ? withMinute[withMinute.length - 1].MatchMinute : null;
+
+  if(clockEvents.length === 0) return { status: "NS", statusLong: "Não iniciado", elapsed: null };
+  const last = clockEvents[clockEvents.length - 1];
+  const desc = (last.EventDescription?.[0]?.Description || "").toLowerCase();
+  const isStart = /Horário de início/.test(last.TypeLocalized?.[0]?.Description || "");
+  const isSecondHalf = /segundo tempo/.test(desc);
+  const isMatchEnd = /(encerra a partida|fim de jogo|apita o final)/.test(desc);
+
+  if(isMatchEnd) return { status: "FT", statusLong: "Encerrado", elapsed: null };
+  if(isStart) return { status: isSecondHalf ? "2H" : "1H", statusLong: isSecondHalf ? "2º Tempo" : "1º Tempo", elapsed: latestMinute };
+  // "Horário de término" sem ser fim de jogo = intervalo entre tempos
+  return { status: "HT", statusLong: "Intervalo", elapsed: null };
+}
+
+// Estatísticas de tracking mais relevantes pra exibir (a FIFA retorna ~84 por time)
+const FIFA_STAT_LABELS = {
+  Possession: "Posse de bola (%)",
+  XG: "Gols Esperados (xG)",
+  AttemptAtGoal: "Finalizações",
+  AttemptAtGoalOnTarget: "Finalizações no alvo",
+  Passes: "Passes",
+  PassesCompleted: "Passes certos",
+  Corners: "Escanteios",
+  FoulsFor: "Faltas cometidas",
+  Offsides: "Impedimentos",
+  YellowCards: "Cartões amarelos",
+  RedCards: "Cartões vermelhos",
+  TotalDistance: "Distância percorrida (m)",
+  TopSpeed: "Velocidade máxima (km/h)"
+};
+
+// ---------- AGENTE 1: coleta + normalização ----------
+// Fonte única: FIFA. live = placar/times/escalações · timelines = eventos ·
+// calendar = metadados da partida (competição, fase, estádio, árbitros) ·
+// fdh-api = estatísticas avançadas de tracking (posse, xG, distância, velocidade).
+async function collectAndNormalize(){
+  const settle = p => p.then(v => ({ok:true, v})).catch(e => ({ok:false, e}));
+
+  const [liveRes, tlRes, calRes, fdhRes] = await Promise.all([
+    settle(fifaGet(`${FIFA_BASE}/live/football/${FIFA_MATCH_ID}?language=pt`)),
+    settle(fifaGet(`${FIFA_BASE}/timelines/${FIFA_MATCH_ID}?language=pt`)),
+    settle(fifaGet(`${FIFA_BASE}/calendar/${FIFA_MATCH_ID}?language=pt`)),
+    settle(fifaGet(`${FDH_BASE}/stats/match/${FIFA_FDH_MATCH_ID}/teams.json`))
+  ]);
+
+  const live = liveRes.ok ? liveRes.v : null;
+  const tl = tlRes.ok ? tlRes.v : null;
+  const cal = calRes.ok ? calRes.v : null;
+  const fdh = fdhRes.ok ? fdhRes.v : null;
+
+  const homeName = live?.HomeTeam?.TeamName?.[0]?.Description || "Time da casa";
+  const awayName = live?.AwayTeam?.TeamName?.[0]?.Description || "Time visitante";
+  const homeId = live?.HomeTeam?.IdTeam || null;
+  const awayId = live?.AwayTeam?.IdTeam || null;
+  const homeGoals = live ? live.HomeTeam.Score : null;
+  const awayGoals = live ? live.AwayTeam.Score : null;
+
+  const st = deriveStatusFromTimeline(tl?.Event);
+
+  const context = {
+    updatedAt: new Date(),
+    sources: { fifaLive: liveRes.ok, fifaTimeline: tlRes.ok, fifaCalendar: calRes.ok, fifaStats: fdhRes.ok },
+    fixture: {
+      status: st.status, statusLong: st.statusLong, elapsed: st.elapsed,
+      date: cal?.Date || live?.Date || null,
+      venue: live?.Stadium ? { name: live.Stadium.Name?.[0]?.Description, city: live.Stadium.CityName?.[0]?.Description } : null,
+      referee: (cal?.Officials || live?.Officials || []).find(o => o.OfficialType === 1)?.Name?.[0]?.Description || null,
+      round: cal?.StageName?.[0]?.Description || null,
+      competition: cal?.CompetitionName?.[0]?.Description || null,
+      attendance: cal?.Attendance || null
+    },
+    teams: {
+      home: { id: homeId, name: homeName, logo: null, goals: homeGoals },
+      away: { id: awayId, name: awayName, logo: null, goals: awayGoals }
+    },
+    events: tl?.Event ? tl.Event
+        .filter(e => e.EventDescription && e.EventDescription[0])
+        .map(e => ({
+          minute: e.MatchMinute,
+          teamId: e.IdTeam,
+          teamName: e.IdTeam === homeId ? homeName : (e.IdTeam === awayId ? awayName : ""),
+          type: e.TypeLocalized?.[0]?.Description || e.Type,
+          detail: e.EventDescription[0].Description
+        })) : [],
+    // Stats avançadas de tracking (FIFA fdh-api): posse, xG, distância, velocidade...
+    fifaStats: fdh ? [homeId, awayId].filter(id => id && fdh[id]).map(id => ({
+        teamId: id,
+        teamName: id === homeId ? homeName : awayName,
+        stats: fdh[id].filter(s => FIFA_STAT_LABELS[s[0]]).map(s => ({ key: s[0], label: FIFA_STAT_LABELS[s[0]], value: s[1] }))
+      })) : [],
+    lineups: [live?.HomeTeam, live?.AwayTeam].filter(Boolean).map(t => ({
+      teamId: t.IdTeam, teamName: t.TeamName?.[0]?.Description,
+      formation: t.Tactics?.[0]?.Description || "",
+      startXI: (t.Players || []).filter(p => p.Status === 1)
+        .map(p => ({ number: p.ShirtNumber, name: p.PlayerName?.[0]?.Description, pos: p.Captain ? "C" : "" }))
+    }))
+  };
+
+  return context;
+}
+
+// ---------- AGENTE 2: camada visual ----------
+function pct(str){ return parseFloat((str||"0").replace("%","")) || 0; }
+
+function renderDashboard(ctx){
+  document.getElementById("lastUpdated").textContent = ctx.updatedAt.toLocaleTimeString("pt-BR");
+
+  // status badge
+  const badge = document.getElementById("statusBadge");
+  const liveStates = ["1H","2H","HT","ET","BT","P","LIVE"];
+  if(ctx.fixture.status === "NS"){
+    badge.textContent = "AINDA NÃO COMEÇOU";
+    badge.className = "status-badge st-ns";
+  } else if(ctx.fixture.status === "FT" || ctx.fixture.status === "AET" || ctx.fixture.status === "PEN"){
+    badge.textContent = "ENCERRADO";
+    badge.className = "status-badge st-ft";
+  } else if(liveStates.includes(ctx.fixture.status)){
+    badge.textContent = ctx.fixture.elapsed ? `AO VIVO · ${ctx.fixture.elapsed}` : "AO VIVO";
+    badge.className = "status-badge st-live";
+  } else {
+    badge.textContent = ctx.fixture.statusLong;
+    badge.className = "status-badge st-ns";
+  }
+
+  // scoreboard
+  document.getElementById("homeLogo").src = ctx.teams.home.logo;
+  document.getElementById("awayLogo").src = ctx.teams.away.logo;
+  document.getElementById("homeName").textContent = ctx.teams.home.name;
+  document.getElementById("awayName").textContent = ctx.teams.away.name;
+  document.getElementById("homeGoals").textContent = ctx.teams.home.goals ?? "-";
+  document.getElementById("awayGoals").textContent = ctx.teams.away.goals ?? "-";
+
+  const kickoff = new Date(ctx.fixture.date);
+  const kickoffStr = kickoff.toLocaleString("pt-BR", { dateStyle:"long", timeStyle:"short" });
+  document.getElementById("clockLine").textContent = ctx.fixture.status === "NS"
+    ? `Início: ${kickoffStr} (horário local do seu navegador)`
+    : ctx.fixture.statusLong;
+  document.getElementById("venueLine").textContent =
+    `${ctx.fixture.venue?.name || ""} · ${ctx.fixture.venue?.city || ""}` +
+    (ctx.fixture.referee ? ` · Árbitro: ${ctx.fixture.referee}` : "");
+
+  document.getElementById("homeForm").textContent = "";
+  document.getElementById("awayForm").textContent = "";
+
+  const mi = document.getElementById("matchInfoBox");
+  mi.innerHTML = `
+    <table style="width:100%;font-size:13px;border-collapse:collapse;">
+      <tr><td style="color:var(--muted);padding:4px 0;">Competição</td><td style="text-align:right;">${ctx.fixture.competition || "-"}</td></tr>
+      <tr><td style="color:var(--muted);padding:4px 0;">Fase</td><td style="text-align:right;">${ctx.fixture.round || "-"}</td></tr>
+      <tr><td style="color:var(--muted);padding:4px 0;">Estádio</td><td style="text-align:right;">${ctx.fixture.venue?.name || "-"}</td></tr>
+      <tr><td style="color:var(--muted);padding:4px 0;">Cidade</td><td style="text-align:right;">${ctx.fixture.venue?.city || "-"}</td></tr>
+      <tr><td style="color:var(--muted);padding:4px 0;">Árbitro</td><td style="text-align:right;">${ctx.fixture.referee || "-"}</td></tr>
+      <tr><td style="color:var(--muted);padding:4px 0;">Público</td><td style="text-align:right;">${ctx.fixture.attendance ?? "-"}</td></tr>
+    </table>`;
+
+  // eventos (timeline)
+  const tl = document.getElementById("timelineList");
+  if(ctx.events.length === 0){
+    tl.innerHTML = `<li class="empty-note">${ctx.fixture.status === "NS" ? "Jogo ainda não começou — eventos aparecerão aqui ao vivo." : "Sem eventos registrados."}</li>`;
+  } else {
+    const iconFor = t => /gol(?!eiro)/i.test(t) ? "⚽" : /amarel/i.test(t) ? "🟨" : /vermelh/i.test(t) ? "🟥" : /substitui/i.test(t) ? "🔁" : /falta/i.test(t) ? "🚫" : "•";
+    tl.innerHTML = ctx.events.slice().reverse().map(e => `
+      <li>
+        <span class="ev-min">${e.minute}</span>
+        <span class="ev-icon">${iconFor(e.type)}</span>
+        <span>${e.teamName ? `<b>${e.teamName}</b> — ` : ""}${e.detail}</span>
+      </li>`).join("");
+  }
+
+  // estatísticas avançadas FIFA (tracking)
+  const fifaBox = document.getElementById("fifaStatsBox");
+  if(ctx.fifaStats && ctx.fifaStats.length === 2){
+    const [h, a] = ctx.fifaStats;
+    const labels = h.stats.map(s => s.key);
+    fifaBox.innerHTML = `<div class="fifa-grid">` + labels.map(key => {
+      const hv = h.stats.find(s=>s.key===key)?.value ?? "-";
+      const av = a.stats.find(s=>s.key===key)?.value ?? "-";
+      const label = h.stats.find(s=>s.key===key)?.label || key;
+      return `<div class="stat-row" style="grid-template-columns:1fr;">
+        <div class="lbl" style="text-align:left;">${label}</div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;">
+          <span>${h.teamName}: ${hv}</span><span>${a.teamName}: ${av}</span>
+        </div>
+      </div>`;
+    }).join("") + `</div>`;
+  }
+
+  // escalações
+  const lb = document.getElementById("lineupsBox");
+  if(ctx.lineups.length === 2){
+    lb.innerHTML = ctx.lineups.map(l => `
+      <div>
+        <div style="font-weight:700;margin-bottom:6px;">${l.teamName} <span style="color:var(--muted);font-weight:400;font-size:12px;">(${l.formation})</span></div>
+        <ul>${l.startXI.map(p => `<li><span class="num">${p.number}</span>${p.name} <span style="color:var(--muted2);">(${p.pos})</span></li>`).join("")}</ul>
+      </div>`).join("");
+  }
+}
+
+// ---------- Orquestração ----------
+let refreshTimer = null;
+
+async function runPipeline(){
+  try{
+    const ctx = await collectAndNormalize();  // Agente 1
+    renderDashboard(ctx);                      // Agente 2
+  } catch(err){
+    document.getElementById("lastUpdated").textContent = "erro ao atualizar (" + err.message + ")";
+    console.error(err);
+  }
+}
+
+document.getElementById("refreshBtn").addEventListener("click", runPipeline);
+document.getElementById("autoRefreshChk").addEventListener("change", (e) => {
+  if(e.target.checked){
+    refreshTimer = setInterval(runPipeline, 60000);
+  } else {
+    clearInterval(refreshTimer);
+  }
+});
+
+runPipeline();
+refreshTimer = setInterval(runPipeline, 60000);
+</script>
+</body>
+</html>
